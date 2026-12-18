@@ -3,3 +3,17 @@ pandas
 matplotlib
 seaborn
 scikit-learn
+
+datasets
+
+ipykernel
+ipywidgets
+
+torch
+
+indic-nlp-library
+sentencepiece
+
+sacrebleu
+pyyaml
+gradio
