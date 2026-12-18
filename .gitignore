@@ -223,3 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 notebook/data
+*.pdf
+src/data
+artifacts/
+logs/
