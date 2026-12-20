@@ -63,4 +63,5 @@ class DataIngestion:
 
 
 if __name__ == "__main__":
-    DataIngestion().initiate_data_ingestion()
+    ingestion = DataIngestion()
+    ingestion.initiate_data_ingestion()
