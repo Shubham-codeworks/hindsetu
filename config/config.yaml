@@ -1,0 +1,50 @@
+paths:
+  raw_data_dir: "src/data/raw"
+  processed_data_dir: "src/data/processed"
+  tokenizer_dir: "artifacts/tokenizer"
+  spm_model_path: "artifacts/tokenizer/hindsetu_spm.model"
+  checkpoint_dir: "artifacts/checkpoints"
+  best_checkpoint_path: "artifacts/checkpoints/best_hindsetu_transformer.pt"
+
+data_ingestion:
+  dataset_name: "ai4bharat/samanantar"
+  lang_config: "hi"
+  num_samples: 50000          # Scale to 200000–500000+ on Google Colab GPU
+
+data_transformation:
+  num_proc: 4
+  max_eval_samples: 6000      # 3,000 validation + 3,000 test
+  eval_ratio: 0.1
+  seed: 42
+
+tokenizer:
+  model_prefix: "hindsetu_spm"
+  vocab_size: 16000           # Scale to 32000 on Google Colab GPU
+  model_type: "unigram"
+  character_coverage: 0.9995
+
+data_loader:
+  batch_size: 64              # Scale to 128 on Google Colab GPU
+  max_seq_len: 128
+  num_workers: 0              # Set to 2 on Linux/Colab, keep 0 on Windows
+
+model:
+  d_model: 256                # Scale to 512 on Google Colab GPU
+  nhead: 8
+  num_encoder_layers: 3       # Scale to 6 on Google Colab GPU
+  num_decoder_layers: 3       # Scale to 6 on Google Colab GPU
+  dim_feedforward: 1024       # Scale to 2048 on Google Colab GPU
+  dropout: 0.1
+  max_seq_len: 128
+
+training:
+  epochs: 15
+  lr: 0.0005
+  warmup_steps: 1000
+  label_smoothing: 0.1
+  grad_clip: 1.0
+
+inference:
+  beam_width: 4
+  length_penalty: 0.6
+  max_decode_len: 128
